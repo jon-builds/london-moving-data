@@ -21,7 +21,7 @@ The data starts on the day the collector went live and covers 12 bus routes: 9, 
 - `<hour>` is hours since 1970-01-01 00:00 UTC (multiply by 3,600,000 for a Unix time in ms).
 - `buckets[route][hour]` = distance travelled in metres, time taken in seconds, and the number of stop-to-stop hops timed in that hour. Average speed = metres / seconds.
 - `coverage[hour]` = how many times the collector polled TfL that hour, how many of those returned new data, how many failed, and how many TfL rate-limited. An hour with few fresh polls has less data behind it.
-- `complete` is false when the collector had not been running for the whole day.
+- `complete` is false when the file was written so late that the collector had already dropped some of that day's hours from memory (it keeps about a week). Hours the collector was not running simply have no entry, so check `coverage` for gaps.
 - `routesVersion` names the version of the stop-distance table the hops were measured against.
 
 ## Source and licence
