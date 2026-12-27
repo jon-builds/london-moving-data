@@ -33,11 +33,12 @@ Days before that, back to 1 January 2026, are in `backfill/`. They are worked ou
 - **Source.** The archive saved where every bus said it was, about every 30 seconds. Each bus is placed on its route's line, and timed from one stop to the next. The limits on what counts as a real hop are the same as the live collector's. On 17 December 2026, which both sources recorded, London's average came out at 8.76 mph here and 8.79 mph in `hourly/`; 95% of routes were within 5% of each other.
 - `source` is `bods-archive-sirivm`.
 - `coverage[hour]` = files the archive has for that hour (120 is a full hour), how many had London buses in them, how many did not, and 0.
-- `complete` is false when any hour has fewer than 60 usable files.
+- `thin` lists the hours in which London's buses covered less than half their usual distance, because the archive was down or the buses had stopped reporting (often around 2 AM). What was timed in a thin hour is real, but there is little of it.
+- `complete` is false when a day has a thin hour, or an hour with fewer than 60 usable files. 224 of the 263 days are complete, and most of the others lack only an hour or two.
 - `offRoute[route]` = the share of that route's positions that were more than 60 m from the route as it ran in December 2026. A high share means the route has changed since, or was on diversion: only the part it shares with December's route is timed.
-- `unmapped` = positions on routes that did not exist in December 2026, which are not timed.
+- `unmapped` = positions on routes that were gone by December 2026, which are not timed. The main ones are the 326, 349, 472 and 533.
 
-**Missing days.** The archive has no usable data for most of 16-28 February, 2-4 July, 29 July-26 August and 31 October, and did not collect this feed from 3 November to 15 December. Those days have no file, or a file with `complete` false. They are not filled with guesses.
+**Missing days.** 86 days have no file: 16-27 February, 2-3 July, 29 July-26 August (the archive was down or saved error pages) and 3 November-15 December (it did not collect this feed). Only part of the day is there for 10-12 January, 30 January, 15 and 28 February, 20-21 April, 4, 5 and 28 July, 27 August, 31 October and 1-2 November. Gaps are not filled with guesses.
 
 **Stop times.** Every bus passing every stop is in this repository's [releases](https://github.com/jon-builds/london-moving-data/releases), one `YYYY-MM-DD.csv.gz` per day: `t` (Unix seconds), `line`, `dir` (`i` inbound, `o` outbound), `trip` (a number that only has meaning within the day) and `stop` (TfL's stop id). `t` is when the bus was 20 m past the stop, estimated between two reports of its position.
 

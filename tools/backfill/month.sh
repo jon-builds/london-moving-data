@@ -31,5 +31,5 @@ while [[ $day == "$month"-* && ! $day > $last ]]; do
   fi
   day=$(date -ud "$day + 1 day" +%F)
 done
-git push -q origin "HEAD:$branch" || { echo "some days are not pushed"; exit 1; }
+git pull -q --rebase origin "$branch" && git push -q origin "HEAD:$branch" || { echo "some days are not pushed"; exit 1; }
 if ((${#failed[@]})); then echo "not done: ${failed[*]}"; fi

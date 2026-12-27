@@ -1,11 +1,9 @@
 # Fills in 2026 before the live collector covered every route, from the Bus Open Data archive kept by Open Innovations.
 # Days already in backfill/ are skipped, so running it again only does what is missing.
+# Run tools/backfill/flag.py afterwards if it adds any.
 name: Backfill 2026 bus speeds
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-qhejsc]
-    paths: [.github/workflows/backfill.yml, 'tools/backfill/**']
 permissions:
   contents: write
 concurrency: backfill
